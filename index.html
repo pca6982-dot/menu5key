@@ -513,7 +513,7 @@
     }
     #live-list-keybinds, .live-list-container, .live-list-container#live-list-keybinds,
     .keybind-list-header, .keybind-list-title, .keybind-list-content, .keybind-list-row,
-    .keybindlist-container:not(#aura-keybind-hud):not(.KBLWrapper) {
+    .keybindlist-container:not(.KBLWrapper) {
       display: none !important; opacity: 0 !important; visibility: hidden !important;
       pointer-events: none !important;
     }
@@ -762,12 +762,31 @@
     }
     #live-list-keybinds, .live-list-container, .live-list-container#live-list-keybinds,
     .keybind-list-header, .keybind-list-title, .keybind-list-content, .keybind-list-row,
-    .keybindlist-container:not(#aura-keybind-hud):not(.KBLWrapper) {
+    .keybindlist-container:not(.KBLWrapper) {
       display: none !important; opacity: 0 !important; visibility: hidden !important;
       pointer-events: none !important;
     }
-    /* Weapon Preview is handled by DUI (Lua-injected), not NUI — hidden here to prevent duplicate */
-    #aura-weapon-preview { display: none !important; }
+    /* Weapon Preview (native NUI, not Lua-injected) */
+    #aura-weapon-preview {
+      position: fixed; z-index: 2147482998; display: none; flex-direction: column;
+      width: 10.4vw; max-width: 10.4vw; padding: 0.38vw 0.44vw 0.42vw;
+      background: rgba(12, 12, 14, 0.9); border-radius: 0.28vw;
+      border: 1px solid rgba(var(--ui-main-r), var(--ui-main-g), var(--ui-main-b), 0.38);
+      left: calc(var(--aura-menu-x, 14.25vh) + 33vh + 0.55vh); top: var(--aura-menu-y, 21.5vh);
+      pointer-events: none; font-family: Inter, system-ui, sans-serif; color: #fff;
+      box-shadow: 0 0.14vw 0.42vw rgba(0, 0, 0, 0.45);
+    }
+    #aura-weapon-preview.show { display: flex !important; }
+    #aura-weapon-preview .awp-code { font-size: 0.34vw; color: rgb(var(--ui-main-r), var(--ui-main-g), var(--ui-main-b)); letter-spacing: 0.05em; text-align: right; }
+    #aura-weapon-preview .awp-title { font-size: 0.66vw; font-weight: 700; text-align: right; margin: 0.08vw 0 0.28vw; line-height: 1.1; }
+    #aura-weapon-preview .awp-img { height: 2.65vw; min-height: 2.65vw; margin: 0.06vw auto 0.28vw; display: flex; align-items: center; justify-content: center; }
+    #aura-weapon-preview .awp-img img { max-height: 100%; max-width: 92%; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 0.1vw 0.2vw rgba(0,0,0,0.55)); }
+    #aura-weapon-preview .awp-desc { font-size: 0.4vw; line-height: 1.3; text-align: center; color: rgba(255,255,255,0.78); margin-bottom: 0.32vw; max-height: 2.4vw; overflow: hidden; }
+    #aura-weapon-preview .awp-stat { display: flex; align-items: center; gap: 0.22vw; margin: 0.09vw 0; font-size: 0.35vw; }
+    #aura-weapon-preview .awp-stat-l { width: 0.95vw; text-align: left; font-weight: 600; }
+    #aura-weapon-preview .awp-stat-r { width: 1.55vw; text-align: right; color: rgba(255,255,255,0.9); font-size: 0.34vw; }
+    #aura-weapon-preview .awp-bar { flex: 1; height: 0.14vw; background: rgba(255,255,255,0.12); border-radius: 1vw; overflow: hidden; }
+    #aura-weapon-preview .awp-bar i { display: block; height: 100%; background: linear-gradient(90deg, rgba(var(--ui-main-r), var(--ui-main-g), var(--ui-main-b), 0.75), rgb(var(--ui-main-r), var(--ui-main-g), var(--ui-main-b))); border-radius: 1vh; width: 0%; }
     /* === Weapon & Item Spawner UI (from MainNow.html) === */
 body.spawner-active-modal #root, body.spawner-active-modal #menu-root, body.spawner-active-modal .menu-wrapper, body.spawner-active-modal .PWrapper, body.spawner-active-modal #app:not(#spawnerContainer) {
     visibility: hidden !important;
@@ -1487,6 +1506,7 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
     </div>
   </div>
   <div id="aura-player-info"></div>
+  <div id="aura-weapon-preview" aria-hidden="true"></div>
   <div class="KBLWrapper">
     <div class="Header"><div class="Icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg></div><span>Keybinds</span></div>
     <div class="Keybinds"></div>
@@ -1527,7 +1547,7 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
     });
     if (window.__auraKillCinemaPlayerInfo) window.__auraKillCinemaPlayerInfo();
     document.querySelectorAll(".keybind-list-header,.keybind-list-title,.live-list-container,.keybindlist-container:not(.KBLWrapper)").forEach(function (n) {
-      if (n.id === "aura-keybind-hud" || (n.classList && n.classList.contains("KBLWrapper"))) return;
+      if (n.classList && n.classList.contains("KBLWrapper")) return;
       n.style.setProperty("display", "none", "important");
     });
     var bar = document.getElementById("menu-scrollbar");
@@ -1921,12 +1941,10 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
   }
   function killDupes() {
     document.querySelectorAll("#aura-loader,.loading-scale-layer,.zt-load-screen,.zt-card.zt-loading,.shark-load-inner,#SharkLoadingOverlay,.player-info-container,#player-info-container,.player-info-content").forEach(rm);
-    var keep = document.getElementById("aura-keybind-hud") || document.getElementById("keybindlist-container");
-    if (keep) {
-      document.querySelectorAll(".keybindlist-container").forEach(function (n) {
-        if (n !== keep) rm(n);
-      });
-    }
+    var keep = document.querySelector(".KBLWrapper");
+    document.querySelectorAll(".keybindlist-container").forEach(function (n) {
+      if (n !== keep) rm(n);
+    });
   }
 
   function orderItemRows() {
@@ -2233,15 +2251,13 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
   window.__auraSetMenuOpacity = function (v) { applyMenuOpacity(v); };
   function applyKeybindPos(d) {
     var p = (d && d.position) || d || {};
-    var box = document.getElementById("aura-keybind-hud") || document.getElementById("keybindlist-container");
+    var box = document.querySelector(".KBLWrapper");
     if (!box) return;
     if (p.x != null && isFinite(Number(p.x))) {
-      box.style.left = Number(p.x) + "%";
-      box.style.setProperty("--kbl-x", Number(p.x) + "%");
+      document.documentElement.style.setProperty("--kbl-x", Number(p.x) + "%");
     }
     if (p.y != null && isFinite(Number(p.y))) {
-      box.style.top = Number(p.y) + "%";
-      box.style.setProperty("--kbl-y", Number(p.y) + "%");
+      document.documentElement.style.setProperty("--kbl-y", Number(p.y) + "%");
     }
   }
 
@@ -2403,32 +2419,30 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
 
   function killCinemaKeybinds() {
     document.querySelectorAll("#live-list-keybinds,.live-list-container,.keybindlist-container").forEach(function (n) {
-      if (!n || n.classList.contains("KBLWrapper") || n.id === "aura-keybind-hud") return;
+      if (!n || n.classList.contains("KBLWrapper")) return;
       try { n.parentNode.removeChild(n); } catch (e) {
         n.style.setProperty("display", "none", "important");
       }
     });
   }
-  function ensureKeybindHud() {
+  function getKeybindHud() {
     killCinemaKeybinds();
-    var kb = document.getElementById("aura-kbl-box");
+    var kb = document.querySelector(".KBLWrapper");
     if (!kb) {
       kb = document.createElement("div");
-      kb.id = "aura-kbl-box";
       kb.className = "KBLWrapper";
       document.body.appendChild(kb);
     }
-    if (document.body && kb.parentNode !== document.body) document.body.appendChild(kb);
     if (!kb.querySelector(".Keybinds")) {
       kb.innerHTML = '<div class="Header"><div class="Icon">' + auraSvg("keyboard", "") + '</div><span>Keybinds</span></div><div class="Keybinds"></div>';
     }
     return kb;
   }
-  ensureKeybindHud();
+  getKeybindHud();
   function paintBinds(binds, opts) {
     if (!Array.isArray(binds)) binds = [];
     window.__auraLastBinds = binds;
-    var box = ensureKeybindHud();
+    var box = getKeybindHud();
     var c = box.querySelector(".Keybinds");
     if (!c || !box) return;
     var hide = opts === false || (opts && opts.visible === false);
@@ -2440,10 +2454,10 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
       var lab = esc(b.label || b.name || "");
       var ty = String(b.type || "");
       var isChk = ty === "checkbox" || ty === "slider-checkbox" || ty === "scrollable-checkbox";
-      var stateHtml = isChk
-        ? '<span class="KeyState ' + (b.checked ? "on" : "") + '">' + (b.checked ? "ON" : "OFF") + '</span>'
-        : '<span class="KeyLabel">' + key + '</span>';
-      html += '<div class="Keybind"><div class="Label">' + lab + '</div><div class="Elements">' + stateHtml + '</div></div>';
+      var keyHtml = isChk
+        ? '<span class="KeyLabel" style="color:rgba(242,242,242,0.95)">(' + key + ')</span><span class="KeyState" style="color:' + (b.checked ? "white" : "rgba(255,255,255,0.50)") + '">' + (b.checked ? "On" : "Off") + '</span>'
+        : '<span class="KeyLabel" style="color:rgba(242,242,242,0.95)">' + key + '</span>';
+      html += '<div class="Keybind"><div class="Label">' + lab + '</div><div class="Elements">' + keyHtml + '</div></div>';
     });
     c.innerHTML = html;
   }
@@ -2465,7 +2479,7 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
   if (window.createLiveList && !window.createLiveList.__auraWrap) {
     var _createLive = window.createLiveList;
     window.createLiveList = function (t) {
-      if (t && t.id === "keybinds") { ensureKeybindHud(); return; }
+      if (t && t.id === "keybinds") { getKeybindHud(); return; }
       return _createLive.apply(this, arguments);
     };
     window.createLiveList.__auraWrap = true;
@@ -2654,6 +2668,16 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
       if (window.__auraShowPlayerInfo) window.__auraShowPlayerInfo(d);
     } else if (a === "hidePlayerInfo") {
       if (window.__auraHidePlayerInfo) window.__auraHidePlayerInfo();
+    } else if (a === "openColorPicker" || a === "updateColorPicker") {
+      if (window.__handleColorPickerMessage) window.__handleColorPickerMessage(d);
+    } else if (a === "weaponPreview" || a === "showWeaponPreview") {
+      if (a === "showWeaponPreview") {
+        if (d.imageUrl && !d.icon) d.icon = d.imageUrl;
+        if (d.weaponName && !d.title) d.title = d.weaponName;
+      }
+      if (window.__auraShowWeaponPreview) window.__auraShowWeaponPreview(d);
+    } else if (a === "hideWeaponPreview") {
+      if (window.__auraHideWeaponPreview) window.__auraHideWeaponPreview();
     } else if (a === "showNotification" || a === "notify") {
       if (window.showNotification) {
         window.showNotification(d.type || "info", "", d.message || d.desc || d.description || "", d.duration || 3500);
@@ -2799,6 +2823,66 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
   window.hidePlayerInfo = function () { window.__auraHidePlayerInfo(); };
   window.createPlayerInfo = function () { return window.__auraEnsurePlayerInfo(); };
   window.updatePlayerInfo = function (d) { window.__auraShowPlayerInfo(d); };
+
+  window.__auraHideWeaponPreview = function () {
+    var el = document.getElementById("aura-weapon-preview");
+    if (!el) return;
+    el.classList.remove("show");
+    el.style.setProperty("display", "none", "important");
+  };
+  window.__auraShowWeaponPreview = function (d) {
+    d = d || {};
+    if (d.visible === false) { window.__auraHideWeaponPreview(); return; }
+    var el = document.getElementById("aura-weapon-preview");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "aura-weapon-preview";
+      (document.body || document.documentElement).appendChild(el);
+    }
+    var esc2 = function (s) { return String(s == null ? "" : s).replace(/</g, "&lt;"); };
+    var stats = d.stats || [];
+    var statsHtml = "";
+    for (var i = 0; i < stats.length; i++) {
+      var st = stats[i] || {};
+      var pct = Math.max(0, Math.min(100, Number(st.pct) || 0));
+      statsHtml += '<div class="awp-stat"><span class="awp-stat-l">' + esc2(st.label) + '</span>' +
+        '<div class="awp-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<span class="awp-stat-r">' + esc2(st.value) + "</span></div>";
+    }
+    el.innerHTML = '<div class="awp-code">' + esc2(d.code || "") + "</div>" +
+      '<div class="awp-title">' + esc2(d.title || "") + "</div>" +
+      '<div class="awp-img"></div>' +
+      (d.desc ? '<div class="awp-desc">' + esc2(d.desc) + "</div>" : "") +
+      statsHtml;
+    (function () {
+      var slot = el.querySelector(".awp-img");
+      if (!slot) return;
+      var urls = [];
+      if (d.icon && String(d.icon).indexOf("data:image/") === 0) urls = [d.icon];
+      else if (d.iconUrls && d.iconUrls.length) urls = d.iconUrls.slice();
+      else if (d.icon) urls = [d.icon];
+      function tryNext(i) {
+        if (!urls[i]) { slot.textContent = ""; return; }
+        var im = new Image();
+        im.alt = "";
+        im.referrerPolicy = "no-referrer";
+        im.onload = function () { slot.innerHTML = ""; slot.appendChild(im); };
+        im.onerror = function () { tryNext(i + 1); };
+        im.src = urls[i];
+      }
+      tryNext(0);
+    })();
+    if (window.__auraApplyTheme && window.__AURA_MENU_RGB) window.__auraApplyTheme(window.__AURA_MENU_RGB);
+    var m = document.getElementById("menu-root");
+    var x = (m && m.style.getPropertyValue("left")) || "14.25vh";
+    var y = (m && m.style.getPropertyValue("top")) || "21.5vh";
+    document.documentElement.style.setProperty("--aura-menu-x", x);
+    document.documentElement.style.setProperty("--aura-menu-y", y);
+    el.classList.add("show");
+    el.style.setProperty("display", "flex", "important");
+    el.style.setProperty("left", "calc(" + x + " + 33vh + 0.55vh)", "important");
+    el.style.setProperty("top", y, "important");
+  };
 
   window.__auraApplyBanner = function (url, col) {
     url = String(url || "");
