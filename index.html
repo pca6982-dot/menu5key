@@ -3437,8 +3437,10 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
                 c.style.setProperty('display', 'flex', 'important');
                 c.style.setProperty('visibility', 'visible', 'important');
                 c.style.setProperty('opacity', '1', 'important');
-                c.style.setProperty('pointer-events', 'auto', 'important');
+                c.style.setProperty('pointer-events', 'none', 'important');
                 c.style.setProperty('z-index', '2147483647', 'important');
+                var m = document.getElementById('spawnerModal');
+                if (m) m.style.setProperty('pointer-events', 'auto', 'important');
                 focusArea = 'grid';
                 currentItemIdx = 0;
                 renderCategories();
