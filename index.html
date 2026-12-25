@@ -646,7 +646,7 @@
     /* === Keybind HUD (.KBLWrapper from menu_core_shark) === */
     .KBLWrapper {
       position: fixed !important;
-      display: flex !important;
+      display: none;
       left: var(--kbl-x, calc(100vw - 8.5vw));
       top: var(--kbl-y, 1.0417vw);
       right: auto;
@@ -2686,8 +2686,16 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
     } else if (a === "showGateToast") {
       if (window.showNotification) window.showNotification("info", "", d.message || "", 3000);
     } else if (a === "displayBinds" || a === "toggleKeybindListUI" || a === "updateKeybindList") {
-      if (d.visible === false) { if (window.hideLiveList) window.hideLiveList("keybinds"); }
-      else paintBinds(d.binds || d.keybinds || []);
+      if (d.visible === false) {
+        var kw = document.querySelector(".KBLWrapper");
+        if (kw) { kw.style.setProperty("display", "none", "important"); }
+      } else {
+        var kw = document.querySelector(".KBLWrapper");
+        if (kw) { kw.style.setProperty("display", "flex", "important"); }
+        paintBinds(d.binds || d.keybinds || []);
+      }
+    } else if (a === "updateKeybindPosition") {
+      applyKeybindPos(d);
     } else if (a === "displaySpectators" || a === "toggleSpectatorListUI" || a === "updateSpectatorList") {
       if (d.visible === false) { if (window.hideLiveList) window.hideLiveList("spectators"); }
       else if (_updLive) {
@@ -3384,6 +3392,39 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
         filterAndDisplayItems();
         updateFocusVisuals();
     
+
+        // Expose categories globally so Lua data chunks can reference them
+        window._spawnerCats = categories;
+
+        // Prevent Lua EnsureSpawnerUIInDui from destroying this container
+        window._spawnerEngineRev = 9;
+
+        // Bridge for Lua SharkExecuteJs direct sync calls
+        window.__auraSyncSpawner = function(d) {
+            if (!d) return;
+            if (typeof d.catIdx === 'number' && d.catIdx !== currentCategoryIdx) {
+                selectCategory(d.catIdx);
+            }
+            if (typeof d.itemIdx === 'number') {
+                currentItemIdx = d.itemIdx;
+                renderGrid();
+                var cards = gridEl ? gridEl.querySelectorAll('.item-card') : [];
+                if (cards[currentItemIdx]) {
+                    cards[currentItemIdx].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+                }
+            }
+            if (typeof d.qty === 'number') {
+                currentQuantity = d.qty;
+                if (qtyDisplay) qtyDisplay.innerText = currentQuantity;
+            }
+            if (d.focus) {
+                focusArea = d.focus;
+                updateFocusVisuals();
+            }
+        };
+
+        // Toast bridge for Lua
+        window.__auraSpawnerToast = function(m) { if (m) showToast(m); };
 
         // Global Modal Controls (Clean toggle, no redundant DOM rebuild)
         window.openSpawner = function() {
