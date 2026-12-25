@@ -2411,9 +2411,10 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
   }
   function ensureKeybindHud() {
     killCinemaKeybinds();
-    var kb = document.querySelector(".KBLWrapper");
+    var kb = document.getElementById("aura-kbl-box");
     if (!kb) {
       kb = document.createElement("div");
+      kb.id = "aura-kbl-box";
       kb.className = "KBLWrapper";
       document.body.appendChild(kb);
     }
