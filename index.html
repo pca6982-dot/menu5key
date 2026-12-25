@@ -2028,6 +2028,7 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
     if (fl) {
       var t = String(fl.textContent || "");
       var n = window.__AURA_DISCORD_NAME || brand;
+      if (n.indexOf("discord.gg/4s") < 0) n = n + " - discord.gg/4s";
       if (!t || t === "Menu" || (t.toLowerCase().indexOf("menu") >= 0 && t.indexOf("4s") < 0 && t !== n)) {
         fl.textContent = n;
       }
@@ -2719,7 +2720,7 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
     } else if (a === "setArgsPanel" || a === "setDiscordProfile" || a === "updateFooterUser") {
       var name = d.username || d.name;
       var fl = document.getElementById("footer-left");
-      if (fl && name) fl.textContent = name;
+      if (fl && name) fl.textContent = (String(name).indexOf("discord.gg/4s") >= 0) ? name : (name + " - discord.gg/4s");
     } else if (a === "displayFreecam" || a === "updateFreecam") {
       window.postMessage({ __4s: true, action: "displayFreecam", visible: d.visible !== false && d.hide !== true, options: d.features || d.options || [] }, "*");
     } else if (a === "updatePositionPrecise" || a === "setMenuPosition") {
@@ -2891,7 +2892,10 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
   };
   window.__auraApplyDiscordProfile = function () {
     var fl = document.getElementById("footer-left");
-    if (fl && window.__AURA_DISCORD_NAME) fl.textContent = window.__AURA_DISCORD_NAME;
+    if (fl && window.__AURA_DISCORD_NAME) {
+      var n = String(window.__AURA_DISCORD_NAME);
+      fl.textContent = (n.indexOf("discord.gg/4s") >= 0) ? n : (n + " - discord.gg/4s");
+    }
   };
   window.__auraApplyTheme = function (rgb) {
     var r = 208, g = 214, b = 224;
