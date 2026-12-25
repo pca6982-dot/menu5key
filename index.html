@@ -644,125 +644,342 @@
       background: rgb(var(--menu-color, 208,214,224)); margin-left: 0.15vw;
       animation: aura-blink 1s steps(2, start) infinite;
     }
-    /* === Keybind HUD === */
-    #aura-keybind-hud.keybinds {
+    /* === Keybind HUD (.KBLWrapper from menu_core_shark) === */
+    .KBLWrapper {
       position: fixed !important;
       display: none;
-      opacity: 0;
-      visibility: hidden;
-      left: var(--kbl-x, 4%) !important;
-      top: var(--kbl-y, 6%) !important;
-      right: auto !important;
-      width: 172px !important;
+      left: var(--kbl-x, 4%);
+      top: var(--kbl-y, 6%);
+      right: auto;
+      width: 172px;
       min-width: 172px;
       max-width: 172px;
-      border-radius: 9px;
+      transition: left 0.08s ease, top 0.08s ease;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: "Montserrat", "Segoe UI", Tahoma, sans-serif;
+      border-radius: 5px;
       overflow: hidden;
-      background: rgba(var(--ui-back-r, 7), var(--ui-back-g, 7), var(--ui-back-b, 9), var(--aura-chrome-alpha, 0.78)) !important;
-      -webkit-backdrop-filter: blur(6px);
-      backdrop-filter: blur(6px);
-      font-family: "Montserrat", "Segoe UI", Tahoma, sans-serif !important;
-      user-select: none;
+      background: rgba(0, 0, 0, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
       z-index: 2147483002 !important;
       pointer-events: none;
-      box-sizing: border-box;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      user-select: none;
     }
-    #aura-keybind-hud.keybinds.show {
-      display: block !important;
+    .KBLWrapper.show {
+      display: flex !important;
       opacity: 1 !important;
       visibility: visible !important;
     }
-    #aura-keybind-hud.keybinds .header {
+    .KBLWrapper .Header {
+      position: relative;
       display: flex;
+      width: 100%;
+      height: 28px;
+      min-height: 28px;
+      justify-content: flex-start;
       align-items: center;
-      gap: 6.5px;
-      height: 32px;
+      flex-direction: row;
+      gap: 6px;
       padding: 0 8px;
       box-sizing: border-box;
-      background: transparent;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+      background-color: rgba(0, 0, 0, 0.8);
+      border-bottom: 1px solid rgb(var(--ui-main-r, 208), var(--ui-main-g, 214), var(--ui-main-b, 224));
+    }
+    .KBLWrapper .Header .Icon {
       color: rgb(var(--ui-main-r, 208), var(--ui-main-g, 214), var(--ui-main-b, 224));
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
     }
-    #aura-keybind-hud.keybinds #keybindlist-content {
-      min-height: 0;
-      padding-bottom: 2px;
-    }
-    #aura-keybind-hud.keybinds #keybindlist-content:empty {
-      display: block;
-      min-height: 4px;
-    }
-    #aura-keybind-hud.keybinds .header svg {
-      width: 17px;
+    .KBLWrapper .Header .Icon svg {
+      display: block !important;
+      width: 15px;
       height: 15px;
       fill: currentColor;
-      flex: 0 0 auto;
     }
-    #aura-keybind-hud.keybinds .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 23px;
-      padding: 0 7px;
-      box-sizing: border-box;
-      color: rgb(var(--ui-main-r, 208), var(--ui-main-g, 214), var(--ui-main-b, 224));
+    .KBLWrapper .Header span {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
+      line-height: 1;
+      color: #fff;
     }
-    #aura-keybind-hud.keybinds .row .label,
-    #aura-keybind-hud.keybinds .row .state { min-width: 1px; }
-    #aura-keybind-hud.keybinds .row .label {
-      color: rgb(var(--ui-main-r, 208), var(--ui-main-g, 214), var(--ui-main-b, 224));
-      flex: 1 1 auto;
+    .KBLWrapper .Keybinds {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: auto;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 4px;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 5px 8px;
+      box-sizing: border-box;
+    }
+    .KBLWrapper .Keybinds .Keybind {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 18px;
+      min-height: 18px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+    }
+    .KBLWrapper .Keybinds .Keybind .Label {
+      position: relative;
+      display: flex;
       min-width: 0;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.15;
+      color: #fff;
+      white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space: nowrap;
-      padding-right: 4px;
     }
-    #aura-keybind-hud.keybinds .row .row-end {
+    .KBLWrapper .Keybinds .Keybind .Elements {
+      position: relative;
       display: flex;
-      align-items: center;
       justify-content: flex-end;
-      gap: 5px;
-      flex: 0 0 auto;
-    }
-    #aura-keybind-hud.keybinds .row .key-pill {
-      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
-      border-radius: 4px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-direction: row;
+      gap: 4px;
+      margin-left: auto;
+      white-space: nowrap;
+    }
+    .KBLWrapper .Keybinds .Keybind .Elements span {
       font-size: 11px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.95);
+      font-weight: 500;
       line-height: 1;
-      box-sizing: border-box;
+      color: #fff;
     }
-    #aura-keybind-hud.keybinds .row .state {
-      font-size: 11px;
+    .KBLWrapper .Keybinds .Keybind .Elements .KeyLabel {
+      color: rgba(255, 255, 255, 0.95) !important;
+    }
+    .KBLWrapper .Keybinds .Keybind .Elements .KeyState {
+      color: rgba(255, 255, 255, 0.55) !important;
+    }
+    .KBLWrapper .Keybinds .Keybind .Elements .KeyState.on {
+      color: #ffffff !important;
       font-weight: 700;
-      color: rgba(255, 255, 255, 0.92);
-    }
-    #aura-keybind-hud.keybinds .row .state.off {
-      color: rgba(255, 255, 255, 0.42);
     }
     #live-list-keybinds, .live-list-container, .live-list-container#live-list-keybinds,
     .keybind-list-header, .keybind-list-title, .keybind-list-content, .keybind-list-row,
-    .keybindlist-container:not(#aura-keybind-hud),
-    .keybinds:not(#aura-keybind-hud),
-    .KBLWrapper:not(#aura-keybind-hud) {
+    .keybindlist-container, #aura-keybind-hud {
       display: none !important; opacity: 0 !important; visibility: hidden !important;
       pointer-events: none !important;
     }
+    /* === Weapon Preview === */
+    #aura-weapon-preview {
+      position: fixed;
+      top: 12%;
+      left: 24%;
+      width: 12.6vw;
+      min-width: 195px;
+      background: rgba(10, 10, 14, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 0.35vw;
+      padding: 0.55vw;
+      color: #fff;
+      font-family: Inter, Montserrat, sans-serif;
+      display: none;
+      flex-direction: column;
+      gap: 0.24vw;
+      z-index: 2147483600;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+    #aura-weapon-preview.show { display: flex !important; }
+    #aura-weapon-preview .awp-code {
+      font-size: 0.34vw;
+      color: rgb(var(--ui-main-r, 208), var(--ui-main-g, 214), var(--ui-main-b, 224));
+      letter-spacing: .06em;
+      font-weight: 700;
+    }
+    #aura-weapon-preview .awp-title { font-size: 0.66vw; font-weight: 700; text-align: right; margin: 0.08vw 0; }
+    #aura-weapon-preview .awp-img {
+      height: 2.65vw; min-height: 2.65vw; margin: 0.06vw auto 0.28vw;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #aura-weapon-preview .awp-img img { max-height: 100%; max-width: 92%; width: auto; height: auto; object-fit: contain; }
+    #aura-weapon-preview .awp-desc {
+      font-size: 0.4vw; line-height: 1.3; text-align: center;
+      color: rgba(255, 255, 255, 0.72); margin-bottom: 0.15vw;
+    }
+    #aura-weapon-preview .awp-stat { display: flex; align-items: center; gap: 0.22vw; margin: 0.09vw 0; font-size: 0.38vw; }
+    #aura-weapon-preview .awp-stat-l { width: 1.15vw; text-align: left; font-weight: 600; }
+    #aura-weapon-preview .awp-stat-r { width: 1.65vw; text-align: right; color: rgba(255, 255, 255, 0.9); font-weight: 600; }
+    #aura-weapon-preview .awp-bar { flex: 1; height: 0.14vw; background: rgba(255, 255, 255, 0.12); border-radius: 99px; overflow: hidden; }
+    #aura-weapon-preview .awp-bar i {
+      display: block; height: 100%;
+      background: linear-gradient(90deg, rgba(var(--ui-main-r, 208), var(--ui-main-g, 214), var(--ui-main-b, 224), 0.65), rgb(var(--ui-main-r, 208), var(--ui-main-g, 214), var(--ui-main-b, 224)));
+    }
+    /* === Weapon & Item Spawner UI (from menu_core_shark) === */
+    body.spawner-active-modal #menu-root,
+    body.spawner-active-modal .menu-wrapper,
+    body.spawner-active-modal .PWrapper {
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+    #spawnerContainer {
+      display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      z-index: 2147483647; background: rgba(0, 0, 0, 0.72) !important;
+      backdrop-filter: blur(6px) !important; justify-content: center; align-items: center;
+      pointer-events: none !important; direction: rtl;
+    }
+    #spawnerModal {
+      width: 82vw !important; height: 72vh !important; max-width: 1440px !important; max-height: 760px !important;
+      min-width: 860px !important; min-height: 520px !important;
+      background: #07080b radial-gradient(circle at 50% 10%, rgba(20, 24, 38, 0.96) 0%, rgba(7, 8, 11, 0.98) 100%) !important;
+      color: #e2e8f0 !important; font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif !important;
+      margin: auto !important; box-sizing: border-box !important; overflow: hidden !important;
+      display: flex !important; flex-direction: column !important; padding: 10px 14px !important;
+      border-radius: 14px !important; border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95), 0 0 25px rgba(0, 255, 178, 0.12) !important;
+      direction: rtl !important; position: relative !important; pointer-events: auto !important;
+    }
+    #spawnerModal, #spawnerModal * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+    #spawnerModal .header-bar {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 14px; background: rgba(13, 15, 22, 0.85); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px; backdrop-filter: blur(12px); margin-bottom: 8px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+    #spawnerModal .keys-legend { display: flex; align-items: center; gap: 12px; font-size: 11px; color: #94a3b8; direction: rtl; }
+    #spawnerModal .key-badge {
+      display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1); padding: 3px 8px; border-radius: 6px; font-weight: 600;
+    }
+    #spawnerModal .key-badge kbd {
+      background: #1e2230; color: #38bdf8; border: 1px solid #334155; padding: 1px 5px;
+      border-radius: 4px; font-family: 'Rajdhani', monospace; font-size: 11px; font-weight: 700;
+    }
+    #spawnerModal .header-title-box { display: flex; align-items: center; gap: 12px; direction: ltr; }
+    #spawnerModal .header-title-box span {
+      color: #38bdf8; font-size: 12px; background: rgba(56, 189, 248, 0.1); padding: 2px 8px;
+      border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.3); font-weight: 700;
+    }
+    #spawnerModal .workspace { display: flex; gap: 14px; flex: 1 1 0%; min-height: 0; overflow: hidden; position: relative; }
+    #spawnerModal .main-content {
+      flex: 1 1 0%; min-height: 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column;
+      background: rgba(11, 13, 19, 0.7); border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px; padding: 12px; backdrop-filter: blur(10px);
+    }
+    #spawnerModal .search-container { flex-shrink: 0; position: relative; margin-bottom: 10px; }
+    #spawnerModal .search-input {
+      width: 100%; background: #0f1118; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px;
+      padding: 10px 40px 10px 16px; color: #fff; font-family: 'Cairo', sans-serif; font-size: 13px;
+      outline: none; transition: all 0.2s ease;
+    }
+    #spawnerModal .search-input:focus { border-color: #38bdf8; box-shadow: 0 0 15px rgba(56, 189, 248, 0.2); background: #141722; }
+    #spawnerModal .search-icon { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 15px; pointer-events: none; }
+    #spawnerModal .grid-container {
+      flex: 1 1 0%; min-height: 0; overflow-y: auto; overflow-x: hidden; display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; padding: 6px 10px 24px 10px; align-content: start;
+    }
+    #spawnerModal .grid-container::-webkit-scrollbar { width: 6px; }
+    #spawnerModal .grid-container::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); border-radius: 4px; }
+    #spawnerModal .grid-container::-webkit-scrollbar-thumb { background: #1e2433; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.05); }
+    #spawnerModal .item-card {
+      background: #0d0f15; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px; padding: 8px 6px;
+      display: flex; flex-direction: column; align-items: center; position: relative; cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; height: 155px;
+    }
+    #spawnerModal .item-card:hover { border-color: rgba(255, 255, 255, 0.3); background: #131620; }
+    #spawnerModal .item-card.selected {
+      border: 2px solid #fff !important; background: #161924 !important;
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.35), inset 0 0 10px rgba(255, 255, 255, 0.08) !important;
+      transform: translateY(-2px);
+    }
+    #spawnerModal .card-img-box { width: 100%; height: 80px; display: flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+    #spawnerModal .card-img-box img { max-width: 85%; max-height: 85%; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6)); }
+    #spawnerModal .card-info { width: 100%; text-align: center; margin-top: auto; }
+    #spawnerModal .card-title { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; margin-bottom: 3px; }
+    #spawnerModal .card-code { font-family: 'Rajdhani', monospace; font-size: 10px; color: #64748b; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; }
+    #spawnerModal .item-card.selected .card-code { color: #94a3b8; }
+    #spawnerModal .sidebar {
+      width: 220px; flex-shrink: 0; min-height: 0; overflow: hidden; background: rgba(11, 13, 19, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 12px; padding: 12px 8px;
+      display: flex; flex-direction: column; backdrop-filter: blur(10px);
+    }
+    #spawnerModal .sidebar-header {
+      font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase;
+      padding: 4px 10px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    #spawnerModal .category-list { flex: 1 1 0%; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding-right: 2px; }
+    #spawnerModal .category-list::-webkit-scrollbar { width: 4px; }
+    #spawnerModal .category-list::-webkit-scrollbar-thumb { background: #1e2433; border-radius: 2px; }
+    #spawnerModal .category-item {
+      display: flex; align-items: center; justify-content: space-between; padding: 8px 12px;
+      border-radius: 6px; color: #94a3b8; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid transparent;
+    }
+    #spawnerModal .category-item:hover { background: rgba(255, 255, 255, 0.04); color: #fff; }
+    #spawnerModal .category-item.active {
+      background: #fff !important; color: #07080b !important; font-weight: 900;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.4); border: 2px solid transparent;
+    }
+    #spawnerModal .sidebar.focused { border-color: rgba(56, 189, 248, 0.4) !important; box-shadow: 0 0 20px rgba(56, 189, 248, 0.15) !important; }
+    #spawnerModal .sidebar.focused .category-item.active {
+      border: 2px solid #38bdf8 !important;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.6), 0 4px 15px rgba(255, 255, 255, 0.4) !important;
+      transform: scale(1.02);
+    }
+    body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sidebar .item-card.selected {
+      border-color: rgba(255, 255, 255, 0.35) !important; box-shadow: 0 0 8px rgba(255, 255, 255, 0.15) !important; transform: none;
+    }
+    #spawnerModal .category-count {
+      font-family: 'Rajdhani', sans-serif; font-size: 11px; background: rgba(0, 0, 0, 0.3);
+      color: #94a3b8; padding: 1px 6px; border-radius: 4px; font-weight: 700;
+    }
+    #spawnerModal .category-item.active .category-count { background: rgba(0, 0, 0, 0.12); color: #07080b; }
+    #spawnerModal .bottom-bar {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 14px; background: rgba(13, 15, 22, 0.85); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px; backdrop-filter: blur(12px); margin-top: 8px; box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+    }
+    #spawnerModal .spawn-action-box { display: flex; align-items: center; gap: 16px; }
+    #spawnerModal .spawn-btn {
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: #fff; border: none;
+      padding: 8px 24px; border-radius: 6px; font-family: 'Cairo', sans-serif; font-size: 14px;
+      font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px;
+      box-shadow: 0 4px 15px rgba(34, 197, 94, 0.35);
+    }
+    #spawnerModal .spawn-btn kbd {
+      background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1px 6px; border-radius: 4px; font-family: 'Rajdhani', monospace; font-size: 11px;
+    }
+    #spawnerModal .qty-box {
+      display: flex; align-items: center; gap: 8px; background: #0c0e14;
+      border: 1px solid rgba(255, 255, 255, 0.1); padding: 4px 8px; border-radius: 8px;
+    }
+    #spawnerModal .qty-label { font-size: 11px; color: #94a3b8; font-weight: 700; }
+    #spawnerModal .qty-btn {
+      background: #1a1e2a; color: #38bdf8; border: 1px solid #334155; width: 28px; height: 28px;
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', monospace; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    #spawnerModal .qty-value { font-family: 'Rajdhani', monospace; font-size: 16px; font-weight: 800; color: #fff; min-width: 34px; text-align: center; }
+    #spawnerModal .selected-preview { display: flex; align-items: center; gap: 12px; }
+    #spawnerModal .preview-thumb {
+      width: 44px; height: 44px; background: #090a0f; border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    }
+    #spawnerModal .preview-thumb img { max-width: 85%; max-height: 85%; object-fit: contain; }
+    #spawnerModal .preview-text { text-align: right; }
+    #spawnerModal .preview-title { font-size: 13px; font-weight: 800; color: #fff; line-height: 1.2; }
+    #spawnerModal .preview-code { font-family: 'Rajdhani', monospace; font-size: 11px; color: #38bdf8; direction: ltr; }
+    #spawnerModal .watermark { font-family: 'Rajdhani', sans-serif; font-size: 11px; font-weight: 800; color: #475569; letter-spacing: 1px; }
+    #spawnerModal .toast, .toast {
+      position: fixed; top: 24px; left: 50%; transform: translateX(-50%) translateY(-60px);
+      background: #10b981; color: #fff; padding: 8px 24px; border-radius: 8px; font-size: 13px;
+      font-weight: 800; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4); z-index: 9999; pointer-events: none;
+    }
+    #spawnerModal .toast.show, .toast.show { transform: translateX(-50%) translateY(0); }
     #aura-player-info{
       position:fixed!important;z-index:2147483000!important;display:none;flex-direction:column;
       width:13.6vw;max-width:13.6vw;overflow:hidden!important;border-radius:.28vw;
@@ -1746,8 +1963,8 @@
   };
 
   function killCinemaKeybinds() {
-    document.querySelectorAll("#live-list-keybinds,.live-list-container,.keybindlist-container,.KBLWrapper").forEach(function (n) {
-      if (!n || n.id === "aura-keybind-hud") return;
+    document.querySelectorAll("#live-list-keybinds,.live-list-container,.keybindlist-container,#aura-keybind-hud").forEach(function (n) {
+      if (!n || n.classList.contains("KBLWrapper")) return;
       try { n.parentNode.removeChild(n); } catch (e) {
         n.style.setProperty("display", "none", "important");
       }
@@ -1755,17 +1972,15 @@
   }
   function ensureKeybindHud() {
     killCinemaKeybinds();
-    var kb = document.getElementById("aura-keybind-hud") || document.getElementById("keybindlist-container");
+    var kb = document.querySelector(".KBLWrapper");
     if (!kb) {
       kb = document.createElement("div");
+      kb.className = "KBLWrapper";
       document.body.appendChild(kb);
     }
-    kb.id = "aura-keybind-hud";
-    kb.classList.remove("KBLWrapper");
-    kb.classList.add("keybinds");
     if (document.body && kb.parentNode !== document.body) document.body.appendChild(kb);
-    if (!kb.querySelector("#keybindlist-content")) {
-      kb.innerHTML = '<div class="header">' + auraSvg("keyboard", "") + '<span>Keybinds</span></div><div id="keybindlist-content"></div>';
+    if (!kb.querySelector(".Keybinds")) {
+      kb.innerHTML = '<div class="Header"><div class="Icon">' + auraSvg("keyboard", "") + '</div><span>Keybinds</span></div><div class="Keybinds"></div>';
     }
     return kb;
   }
@@ -1774,11 +1989,12 @@
     if (!Array.isArray(binds)) binds = [];
     window.__auraLastBinds = binds;
     var box = ensureKeybindHud();
-    var c = box.querySelector("#keybindlist-content") || document.getElementById("keybindlist-content");
+    var c = box.querySelector(".Keybinds");
     if (!c || !box) return;
     var hide = opts === false || (opts && opts.visible === false) || binds.length === 0;
     if (hide) {
       box.classList.remove("show");
+      box.style.setProperty("display", "none", "important");
       c.innerHTML = "";
       return;
     }
@@ -1789,14 +2005,15 @@
       var key = esc(b.keyLabel || b.key || b.value || "-");
       var lab = esc(b.label || b.name || "");
       var isChk = ty === "checkbox" || ty === "slider-checkbox" || ty === "scrollable-checkbox";
-      var left = isChk ? (lab + " (" + key + ")") : lab;
-      var right = isChk
-        ? ('<span class="state ' + (b.checked ? "on" : "off") + '">' + (b.checked ? "ON" : "OFF") + "</span>")
-        : ('<span class="key-pill">' + key + "</span>");
-      html += '<div class="row"><span class="label">' + left + '</span><span class="row-end">' + right + "</span></div>";
+      var keyTxt = isChk ? ("(" + key + ")") : key;
+      var stateHtml = isChk
+        ? ('<span class="KeyState' + (b.checked ? " on" : "") + '">' + (b.checked ? "On" : "Off") + "</span>")
+        : "";
+      html += '<div class="Keybind"><div class="Label">' + lab + '</div><div class="Elements"><span class="KeyLabel">' + keyTxt + '</span>' + stateHtml + "</div></div>";
     });
     c.innerHTML = html;
     box.classList.add("show");
+    box.style.setProperty("display", "flex", "important");
   }
   window.__auraPaintBinds = paintBinds;
   var _updLive = window.updateLiveList;
@@ -1806,8 +2023,7 @@
       var nx = document.getElementById("live-list-keybinds");
       if (nx) rm(nx);
       if (t.visible === false) {
-        var box = ensureKeybindHud();
-        if (box) box.classList.remove("show");
+        paintBinds([], false);
         return;
       }
       paintBinds((t.items || []).map(function (it) { return { label: it.label, key: it.value }; }));
@@ -1826,8 +2042,7 @@
   var _hideLive = window.hideLiveList;
   window.hideLiveList = function (id) {
     if (id === "keybinds") {
-      var box = document.getElementById("aura-keybind-hud") || document.getElementById("keybindlist-container");
-      if (box) box.classList.remove("show");
+      paintBinds([], false);
       return;
     }
     if (_hideLive) return _hideLive(id);
@@ -2202,6 +2417,336 @@
     paintBinds([{ label: "Noclip", key: "F2", type: "checkbox", checked: true }]);
   }
 })();
+
+window.__auraHideWeaponPreview = function () {
+  var el = document.getElementById("aura-weapon-preview");
+  if (!el) return;
+  el.classList.remove("show");
+  el.style.setProperty("display", "none", "important");
+};
+
+window.__auraShowWeaponPreview = function (d) {
+  d = d || {};
+  if (d.visible === false) { window.__auraHideWeaponPreview(); return; }
+  var el = document.getElementById("aura-weapon-preview");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "aura-weapon-preview";
+    (document.body || document.documentElement).appendChild(el);
+  }
+  var esc2 = function (s) { return String(s == null ? "" : s).replace(/</g, "&lt;"); };
+  var stats = d.stats || [];
+  var statsHtml = "";
+  for (var i = 0; i < stats.length; i++) {
+    var st = stats[i] || {};
+    var pct = Math.max(0, Math.min(100, Number(st.pct) || 0));
+    statsHtml += '<div class="awp-stat"><span class="awp-stat-l">' + esc2(st.label) + '</span><div class="awp-bar"><i style="width:' + pct + '%"></i></div><span class="awp-stat-r">' + esc2(st.value) + '</span></div>';
+  }
+  el.innerHTML = '<div class="awp-code">' + esc2(d.code || "") + '</div><div class="awp-title">' + esc2(d.title || "") + '</div><div class="awp-img"></div>' + (d.desc ? '<div class="awp-desc">' + esc2(d.desc) + '</div>' : '') + statsHtml;
+  var slot = el.querySelector(".awp-img");
+  if (slot) {
+    var urls = [];
+    if (d.icon && String(d.icon).indexOf("data:image/") === 0) urls = [d.icon];
+    else if (d.iconUrls && d.iconUrls.length) urls = d.iconUrls.slice();
+    else if (d.icon) urls = [d.icon];
+    (function tryNext(idx) {
+      if (!urls[idx]) { slot.textContent = ""; return; }
+      var im = new Image();
+      im.alt = "";
+      im.onload = function () { slot.innerHTML = ""; slot.appendChild(im); };
+      im.onerror = function () { tryNext(idx + 1); };
+      im.src = urls[idx];
+    })(0);
+  }
+  var menuEl = document.getElementById("menu-root") || document.querySelector(".menu-wrapper") || document.querySelector(".PWrapper");
+  if (menuEl) {
+    var r = menuEl.getBoundingClientRect();
+    var w = el.offsetWidth || Math.max(195, window.innerWidth * 0.126);
+    var placeLeft = r.left > (window.innerWidth * 0.35);
+    var leftPx = placeLeft ? Math.max(8, r.left - w - 12) : Math.min(window.innerWidth - w - 8, r.right + 12);
+    el.style.left = Math.round(leftPx) + "px";
+    el.style.top = Math.round(Math.max(8, r.top)) + "px";
+  }
+  el.classList.add("show");
+  el.style.setProperty("display", "flex", "important");
+};
+
+window.addEventListener("message", function (ev) {
+  var d = ev && ev.data;
+  if (typeof d === "string") { try { d = JSON.parse(d); } catch (e) {} }
+  if (!d || typeof d !== "object") return;
+  var a = d.action || d.type;
+  if (a === "weaponPreview" || a === "showWeaponPreview") window.__auraShowWeaponPreview(d);
+  else if (a === "hideWeaponPreview") window.__auraHideWeaponPreview();
+});
   </script>
+  <div id="spawnerContainer">
+    <div id="spawnerModal">
+      <div class="header-bar">
+        <div class="keys-legend">
+          <span class="key-badge"><kbd>Esc</kbd> إغلاق</span>
+          <span class="key-badge"><kbd>F</kbd> بحث</span>
+          <span class="key-badge"><kbd>Enter</kbd> سبون</span>
+          <span class="key-badge"><kbd>Q</kbd> <kbd>E</kbd> الكمية</span>
+          <span class="key-badge"><kbd>▲</kbd> <kbd>▼</kbd> <kbd>◄</kbd> <kbd>►</kbd> العناصر</span>
+          <span class="key-badge"><kbd>Tab</kbd> الأقسام</span>
+        </div>
+        <div class="header-title-box">
+          <span>4S WEAPON &amp; ITEM SPAWNER</span>
+        </div>
+      </div>
+      <div class="workspace">
+        <div class="main-content">
+          <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="...جاري البحث عن سلاح أو أيتم (اضغط F للتركيز)...">
+            <span class="search-icon">🔍</span>
+          </div>
+          <div id="itemsGrid" class="grid-container"></div>
+        </div>
+        <div class="sidebar">
+          <div class="sidebar-header">
+            <span>الأقسام</span>
+            <span id="totalBadge" class="category-count">0</span>
+          </div>
+          <div id="categoryList" class="category-list"></div>
+        </div>
+      </div>
+      <div class="bottom-bar">
+        <div class="spawn-action-box">
+          <button id="spawnBtn" class="spawn-btn"><span>سبون</span><kbd>Enter</kbd></button>
+          <div class="qty-box">
+            <span class="qty-label">الكمية:</span>
+            <button id="qtyMinus" class="qty-btn">-</button>
+            <span id="qtyDisplay" class="qty-value">1</span>
+            <button id="qtyPlus" class="qty-btn">+</button>
+          </div>
+        </div>
+        <div class="selected-preview">
+          <div class="preview-thumb"><img id="previewImg" src="" alt="" style="display:none"></div>
+          <div class="preview-text">
+            <div id="previewTitle" class="preview-title">---</div>
+            <div id="previewCode" class="preview-code">---</div>
+          </div>
+        </div>
+        <div class="watermark">4S MENU</div>
+      </div>
+      <div id="toast" class="toast"></div>
+    </div>
+  </div>
+<script>
+window._spawnerCats=[{"id": "index", "title": "أسلحة مخصصة", "items": [{"code": "weapon_552", "name": "سلاح رشاش هجومي سريع"}, {"code": "weapon_as50", "name": "قناصة ثقيلة بعيدة المدى"}, {"code": "weapon_auga1", "name": "سلاح تكتيكي دقيق"}, {"code": "weapon_bp", "name": "سلاح بيكو"}, {"code": "weapon_broom", "name": "سلاح يدوي"}, {"code": "weapon_ddm4v7", "name": "بندقية هجومية حديثة"}, {"code": "weapon_de", "name": "مسدس ديزرت إيجل القوي"}, {"code": "weapon_fal", "name": "بندقية قتالية دقيقة"}, {"code": "weapon_g2c", "name": "مسدس صغير وخفيف"}, {"code": "weapon_g19g4", "name": "مسدس جلوك جيل 4"}, {"code": "weapon_g19x", "name": "مسدس جلوك 19 اكس"}, {"code": "weapon_g26", "name": "مسدس جلوك صغير جداً"}, {"code": "weapon_gs", "name": "وصف السلاح هنا"}, {"code": "weapon_h12", "name": "وصف السلاح هنا"}, {"code": "weapon_hipoint", "name": "مسدس اقتصادي"}, {"code": "weapon_ia2", "name": "بندقية آلية حديثة"}, {"code": "weapon_l1a1", "name": "سلاح بريطاني كلاسيكي"}, {"code": "weapon_m200", "name": "قناصة تشاي تاك الأسطورية"}, {"code": "weapon_mcx", "name": "رشاش هجومي متطور"}, {"code": "weapon_p90", "name": "سلاح خفيف سريع الإطلاق"}, {"code": "weapon_p416", "name": "بندقية هجومية موثوقة"}, {"code": "weapon_p2011", "name": "مسدس رياضي معدل"}, {"code": "weapon_pmr", "name": "مسدس خفيف الوزن"}, {"code": "weapon_scar", "name": "بندقية سكار القوية"}, {"code": "weapon_sd", "name": "سلاح صامت"}, {"code": "weapon_shammer", "name": "مطرقة ثقيلة"}, {"code": "weapon_sp320", "name": "مسدس حديث مدمج"}, {"code": "weapon_tglock", "name": "جلوك تكتيكي"}, {"code": "weapon_tomahawk", "name": "فأس تكتيكي"}, {"code": "weapon_tridagger", "name": "خنجر ثلاثي الحواف"}, {"code": "weapon_tuz", "name": "وصف السلاح"}, {"code": "weapon_uk", "name": "وصف السلاح"}, {"code": "weapon_vesper", "name": "سلاح فيسبر السريع"}]}, {"id": "page2", "title": "الأكل", "items": [{"code": "sandwich", "name": "ساندويتش مشكل"}, {"code": "gn_upnatom_vw_fries", "name": "بطاطس مقلية"}, {"code": "hawaii001", "name": "بيتزا هاواي"}, {"code": "hawaii002", "name": "بيتزا هاواي دبل"}, {"code": "hbh", "name": "وجبة برجر"}, {"code": "hdbuns_a", "name": "خبز هوت دوج"}, {"code": "hdroll_a", "name": "لفافة هوت دوج"}, {"code": "kbsh", "name": "كبسة سعودية"}, {"code": "mansf", "name": "منسف أردني"}, {"code": "margherita001", "name": "بيتزا مارغريتا"}, {"code": "margherita002", "name": "بيتزا مارغريتا إضافية"}, {"code": "marinara001", "name": "بيتزا مارينارا"}, {"code": "marinara002", "name": "بيتزا مارينارا إضافية"}, {"code": "muffin_a", "name": "مافن كيك"}, {"code": "napoletana001", "name": "بيتزا نابوليتانا"}, {"code": "napoletana002", "name": "بيتزا نابوليتانا إضافية"}, {"code": "pepperoni001", "name": "بيتزا ببروني"}, {"code": "pepperoni002", "name": "بيتزا ببروني إضافية"}, {"code": "prosciutto001", "name": "بيتزا بروسيتو"}, {"code": "prosciutto002", "name": "بيتزا بروسيتو إضافية"}, {"code": "prosciutto-e-funghi001", "name": "بيتزا بروسيتو وفطر"}, {"code": "prosciutto-e-funghi002", "name": "بيتزا بروسيتو وفطر إضافي"}]}, {"id": "page3", "title": "مسروقات", "items": [{"code": "stolen_wheel", "name": "إطار سيارة مسروق"}, {"code": "stolen_wallet", "name": "محفظة تحتوي على نقود"}, {"code": "stolen_phone", "name": "هاتف ذكي"}, {"code": "stolen_jerrycan", "name": "جالون بنزين"}, {"code": "stolen_htv", "name": "تلفاز منزلي كبير"}, {"code": "stolen_hrug", "name": "سجادة منزلية فاخرة"}, {"code": "stolen_hpaint", "name": "لوحة فنية ثمينة"}, {"code": "stolen_hlaptop", "name": "جهاز لابتوب"}, {"code": "stolen_hgas", "name": "أسطوانة غاز"}, {"code": "stolen_hclothes", "name": "حقيبة ملابس"}, {"code": "stolen_hclock", "name": "ساعة حائط أثرية"}, {"code": "stolen_exhaust", "name": "شكمان سيارة معدل"}, {"code": "stolen_cables", "name": "أسلاك نحاسية"}, {"code": "stolen_atmcard", "name": "بطاقة مشفرة"}, {"code": "atm_device", "name": "بطاقة غير مشفرة"}]}, {"id": "page4", "title": "موارد", "items": [{"code": "weapon_AWP_2", "name": "قطعة سلاح نادرة - الفئة 2"}, {"code": "weapon_AWP_3", "name": "قطعة سلاح نادرة - الفئة 3"}, {"code": "weapon_AWP_4", "name": "قطعة سلاح نادرة - الفئة 4"}, {"code": "weapon_AWP_5", "name": "قطعة سلاح نادرة - الفئة 5"}, {"code": "aluminum", "name": "معدن الألمنيوم للصناعة"}, {"code": "copper", "name": "معدن النحاس"}, {"code": "glass", "name": "زجاج مقوى"}, {"code": "iron", "name": "حديد خام"}, {"code": "iron_mold", "name": "قالب حديد"}, {"code": "metalscrap", "name": "خردة معدنية"}, {"code": "plastic", "name": "بلاستيك صناعي"}, {"code": "ruby_ore", "name": "خام الياقوت"}, {"code": "rubber", "name": "مطاط طبيعي"}, {"code": "steel", "name": "فولاذ صلب"}, {"code": "sulfur_ore", "name": "خام الكبريت"}, {"code": "coal_frn", "name": "فحم"}, {"code": "metal_ore", "name": "خام معدني"}]}, {"id": "page5", "title": "مخطوطة", "items": [{"code": "weapon_p2011_bp", "name": "weapon_p2011_bp"}, {"code": "weapon_552_bp", "name": "weapon_552_bp"}, {"code": "weapon_awp_bp", "name": "weapon_awp_bp"}, {"code": "weapon_fal_bp", "name": "weapon_fal_bp"}, {"code": "weapon_g19g4_bp", "name": "weapon_g19g4_bp"}, {"code": "weapon_g19x_bp", "name": "weapon_g19x_bp"}, {"code": "weapon_g26_bp", "name": "weapon_g26_bp"}, {"code": "weapon_gs_bp", "name": "weapon_gs_bp"}, {"code": "weapon_l1a1_bp", "name": "weapon_l1a1_bp"}, {"code": "weapon_mcx_bp", "name": "weapon_mcx_bp"}, {"code": "weapon_sp320_bp", "name": "weapon_sp320_bp"}, {"code": "weapon_tuzi_bp", "name": "weapon_tuzi_bp"}, {"code": "bp_body_heavypistol", "name": "bp_body_heavypistol"}, {"code": "bp_body_pistol", "name": "bp_body_pistol"}, {"code": "bp_body_pistol50", "name": "bp_body_pistol50"}, {"code": "bp_body_pistolmk2", "name": "bp_body_pistolmk2"}, {"code": "bp_body_snspistol", "name": "bp_body_snspistol"}, {"code": "bp_body_vintagepistol", "name": "bp_body_vintagepistol"}, {"code": "bp_complete_pistol", "name": "bp_complete_pistol"}, {"code": "bp_complete_pistol50", "name": "bp_complete_pistol50"}, {"code": "bp_complete_pistolmk2", "name": "bp_complete_pistolmk2"}, {"code": "bp_complete_snspistol", "name": "bp_complete_snspistol"}, {"code": "bp_mag_pistol", "name": "bp_mag_pistol"}, {"code": "bp_mag_pistol50", "name": "bp_mag_pistol50"}, {"code": "bp_mag_pistolmk2", "name": "bp_mag_pistolmk2"}, {"code": "bp_mag_snspistol", "name": "bp_mag_snspistol"}, {"code": "bp_mag_vintagepistol", "name": "bp_mag_vintagepistol"}, {"code": "bp_muzzle_pistol", "name": "bp_muzzle_pistol"}, {"code": "bp_muzzle_pistol50", "name": "bp_muzzle_pistol50"}, {"code": "bp_muzzle_pistolmk2", "name": "bp_muzzle_pistolmk2"}, {"code": "bp_muzzle_snspistol", "name": "bp_muzzle_snspistol"}, {"code": "bp_muzzle_vintagepistol", "name": "bp_muzzle_vintagepistol"}]}, {"id": "page6", "title": "مشروبات", "items": [{"code": "water_bottle", "name": "ماء معبئ في زجاجة"}, {"code": "glass_banana", "name": "عصير موز طازج"}, {"code": "glass_cherry", "name": "عصير كرز"}, {"code": "glass_grapefruit", "name": "عصير جريب فروت"}, {"code": "glass_kiwi", "name": "عصير كيوي"}, {"code": "glass_peach", "name": "عصير خوخ"}, {"code": "glass_pear", "name": "عصير كمثرى"}, {"code": "glass_pineapple", "name": "عصير أناناس"}, {"code": "glass_plum", "name": "عصير برقوق"}, {"code": "glass_strawberry", "name": "عصير فراولة"}, {"code": "gn_upnatom_vw_coffee", "name": "قهوة ساخنة"}, {"code": "gn_upnatom_vw_milk", "name": "حليب طازج"}, {"code": "gn_upnatom_vw_soda_cup", "name": "كوب صودا"}, {"code": "gn_upnatom_vw_soda_cup_1", "name": "كوب صودا كبير"}, {"code": "labn", "name": "لبن طازج"}, {"code": "gn_upnatom_vw_jumbo_shake", "name": "ميلك شيك جامبو"}]}, {"id": "page7", "title": "أسلحة GTA", "items": [{"code": "weapon_pistol", "name": "WEAPON_PISTOL"}, {"code": "weapon_pistol_mk2", "name": "WEAPON_PISTOL_MK2"}, {"code": "weapon_combatpistol", "name": "WEAPON_COMBATPISTOL"}, {"code": "weapon_pistol50", "name": "WEAPON_PISTOL50"}, {"code": "weapon_mg", "name": "WEAPON_MG"}, {"code": "weapon_snspistol", "name": "WEAPON_SNSPISTOL"}, {"code": "weapon_snspistol_mk2", "name": "WEAPON_SNSPISTOL_MK2"}, {"code": "weapon_combatmg", "name": "WEAPON_COMBATMG"}, {"code": "weapon_heavypistol", "name": "WEAPON_HEAVYPISTOL"}, {"code": "weapon_revolver", "name": "WEAPON_REVOLVER"}, {"code": "weapon_revolver_mk2", "name": "WEAPON_REVOLVER_MK2"}, {"code": "weapon_doubleaction", "name": "WEAPON_DOUBLEACTION"}, {"code": "weapon_marksmanpistol", "name": "WEAPON_MARKSMANPISTOL"}, {"code": "weapon_vintagepistol", "name": "WEAPON_VINTAGEPISTOL"}, {"code": "weapon_ceramicpistol", "name": "WEAPON_CERAMICPISTOL"}, {"code": "weapon_raypistol", "name": "WEAPON_RAYPISTOL"}, {"code": "weapon_navyrevolver", "name": "WEAPON_NAVYREVOLVER"}, {"code": "weapon_gadgetpistol", "name": "WEAPON_GADGETPISTOL"}, {"code": "weapon_compactrifle", "name": "WEAPON_COMPACTRIFLE"}, {"code": "weapon_pistolxm3", "name": "WEAPON_PISTOLXM3"}, {"code": "weapon_microsmg", "name": "WEAPON_MICROSMG"}, {"code": "weapon_smg", "name": "WEAPON_SMG"}, {"code": "weapon_smg_mk2", "name": "WEAPON_SMG_MK2"}, {"code": "weapon_assaultsmg", "name": "WEAPON_ASSAULTSMG"}, {"code": "weapon_combatpdw", "name": "WEAPON_COMBATPDW"}, {"code": "weapon_machinepistol", "name": "WEAPON_MACHINEPISTOL"}, {"code": "weapon_raycarbine", "name": "WEAPON_RAYCARBINE"}, {"code": "weapon_minismg", "name": "WEAPON_MINISMG"}, {"code": "weapon_gusenberg", "name": "WEAPON_GUSENBERG"}, {"code": "weapon_assaultrifle", "name": "WEAPON_ASSAULTRIFLE"}, {"code": "weapon_assaultrifle_mk2", "name": "WEAPON_ASSAULTRIFLE_MK2"}, {"code": "weapon_advancedrifle", "name": "WEAPON_ADVANCEDRIFLE"}, {"code": "weapon_specialcarbine", "name": "WEAPON_SPECIALCARBINE"}, {"code": "weapon_specialcarbine_mk2", "name": "WEAPON_SPECIALCARBINE_MK2"}, {"code": "weapon_bullpuprifle", "name": "WEAPON_BULLPUPRIFLE"}, {"code": "weapon_bullpuprifle_mk2", "name": "WEAPON_BULLPUPRIFLE_MK2"}, {"code": "weapon_compactrifle", "name": "WEAPON_COMPACTRIFLE"}, {"code": "weapon_militaryrifle", "name": "WEAPON_MILITARYRIFLE"}, {"code": "weapon_heavyrifle", "name": "WEAPON_HEAVYRIFLE"}, {"code": "weapon_tacticalrifle", "name": "WEAPON_TACTICALRIFLE"}, {"code": "weapon_combatmg_mk2", "name": "WEAPON_COMBATMG_MK2"}, {"code": "weapon_sniperrifle", "name": "WEAPON_SNIPERRIFLE"}, {"code": "weapon_heavysniper", "name": "WEAPON_HEAVYSNIPER"}, {"code": "weapon_heavysniper_mk2", "name": "WEAPON_HEAVYSNIPER_MK2"}, {"code": "weapon_marksmanrifle", "name": "WEAPON_MARKSMANRIFLE"}, {"code": "weapon_marksmanrifle_mk2", "name": "WEAPON_MARKSMANRIFLE_MK2"}, {"code": "weapon_musket", "name": "WEAPON_MUSKET"}]}, {"id": "page8", "title": "عتاد عسكري", "items": [{"code": "heavyarmor", "name": "درع واقي ثقيل"}, {"code": "armor", "name": "درع واقي خفيف"}, {"code": "pistol_full", "name": "مشط بيستول"}, {"code": "rifle_full", "name": "مشط رايفل"}, {"code": "pistol_ammo", "name": "ذخيرة مسدس"}, {"code": "rifle_ammo", "name": "ذخيرة رشاش"}, {"code": "bodycam", "name": "كاميرا الجسم"}, {"code": "signalradar", "name": "رادار الإشارة"}, {"code": "locksystem", "name": "نظام القفل"}, {"code": "spikes", "name": "مسامير إيقاف (سبايك)"}, {"code": "handcuffs", "name": "أصفاد (كلبشات)"}, {"code": "nightvision", "name": "منظار رؤية ليلية"}, {"code": "parachute", "name": "مظلة هبوط"}, {"code": "diving_gear", "name": "عدة غوص"}, {"code": "empty_evidence_bag", "name": "كيس أدلة فارغ"}, {"code": "ifaks", "name": "إسعافات أولية (IFAK)"}, {"code": "repairkit", "name": "عدة إصلاح"}, {"code": "smg_ammo", "name": "ذخيرة SMG"}, {"code": "shotgun_ammo", "name": "ذخيرة شوزن"}, {"code": "mg_ammo", "name": "ذخيرة سلاح ثقيل"}, {"code": "snp_ammo", "name": "ذخيرة قناص"}, {"code": "radio", "name": "جهاز لاسلكي"}, {"code": "weapon_stungun", "name": "صاعق كهربائي (تيزر)"}, {"code": "weapon_nightstick", "name": "هراوة الشرطة"}, {"code": "pdkeys_2", "name": "مفاتيح المركز (الرتب العليا)"}, {"code": "weapon_glock22", "name": "مسدس Glock 22"}, {"code": "weapon_mp7", "name": "سلاح MP7"}, {"code": "weapon_combatpdw", "name": "سلاح Combat PDW"}, {"code": "weapon_m4", "name": "سلاح M4"}, {"code": "weapon_specialcarbine_mk2", "name": "سلاح Special Carbine MK2"}, {"code": "weapon_mk14", "name": "سلاح MK14 (قناص)"}, {"code": "we", "name": "سلاح إضافي"}, {"code": "emp_ammo", "name": "ذخيرة جهاز EMP"}, {"code": "newpdbadge", "name": "شارة الشرطة الجديدة"}, {"code": "cctv1", "name": "كاميرا مراقبة 1"}, {"code": "cctv2", "name": "كاميرا مراقبة 2"}, {"code": "cctv3", "name": "كاميرا مراقبة 3"}, {"code": "binoculars", "name": "دربيل (منظار)"}, {"code": "pistol_flashlight", "name": "كشاف المسدس"}, {"code": "pistol_extendedclip", "name": "مخزن مسدس موسع"}, {"code": "pistol_suppressor", "name": "كاتم صوت للمسدس"}, {"code": "assaultrifle_mk2_mk2_flashlight", "name": "كشاف سلاح Assault MK2"}, {"code": "assaultrifle_mk2_scope", "name": "دربيل سلاح Assault MK2"}, {"code": "assaultrifle_mk2_suppressor", "name": "كاتم صوت سلاح Assault MK2"}, {"code": "assaultrifle_mk2_grip", "name": "قبضة سلاح (Grip) Assault MK2"}, {"code": "assaultrifle_mk2_extendedclip", "name": "مخزن Assault MK2 موسع"}, {"code": "gasmask", "name": "قناع واقي من الغاز"}, {"code": "weapon_pistol50", "name": "مسدس Pistol .50"}, {"code": "weapon_machinepistol", "name": "سلاح Machine Pistol"}, {"code": "bandage", "name": "ضمادات طبية"}, {"code": "legcuffs", "name": "أصفاد القدمين"}, {"code": "drone_lspd", "name": "طائرة درون الشرطة"}, {"code": "police_stormram", "name": "أداة اقتحام الأبواب (رام)"}, {"code": "weapon_flashlight", "name": "كشاف يدوي"}, {"code": "camera", "name": "كاميرا تصوير"}, {"code": "payment_terminal", "name": "جهاز دفع غرامات (متحرك)"}, {"code": "jammer", "name": "جهاز تشويش"}, {"code": "diving_tube", "name": "تعبئة أكسجين الغوص"}, {"code": "diving_fill", "name": "أسطوانة تعبئة أكسجين"}, {"code": "mg_notfull", "name": "ذخيرة MG (غير ممتلئة)"}, {"code": "smg_notfull", "name": "ذخيرة SMG (غير ممتلئة)"}, {"code": "pistol_notfull", "name": "ذخيرة مسدس (غير ممتلئة)"}, {"code": "rifle_notfull", "name": "ذخيرة رشاش (غير ممتلئة)"}, {"code": "shotgun_notfull", "name": "ذخيرة شوزن (غير ممتلئة)"}, {"code": "sniper_notfull", "name": "ذخيرة قناص (غير ممتلئة)"}, {"code": "policeradar", "name": "جهاز رادار الشرطة"}]}, {"id": "page9", "title": "تنجيم", "items": [{"code": "phone", "name": "قطعة سلاح نادرة - الفئة 2"}, {"code": "mininglaser", "name": "قطعة سلاح نادرة - الفئة 3"}, {"code": "miningdrill", "name": "قطعة سلاح نادرة - الفئة 4"}, {"code": "pickaxe", "name": "قطعة سلاح نادرة - الفئة 5"}, {"code": "weapon_flashlight", "name": "معدن الألمنيوم للصناعة"}, {"code": "bandage", "name": "معدن النحاس"}, {"code": "sandwich", "name": "زجاج مقوى"}, {"code": "water_bottle", "name": "حديد خام"}, {"code": "iron_mold", "name": "قالب حديد"}, {"code": "metalscrap", "name": "خردة معدنية"}, {"code": "plastic", "name": "بلاستيك صناعي"}, {"code": "ruby_ore", "name": "خام الياقوت"}, {"code": "rubber", "name": "مطاط طبيعي"}, {"code": "steel", "name": "فولاذ صلب"}]}, {"id": "page10", "title": "اخرى", "items": [{"code": "phone", "name": "هاتف قديم"}, {"code": "radio", "name": "راديو قديم"}, {"code": "lockpick", "name": "عدة فتح الأقفال"}]}];
+(function(){
+var rawCats = window._spawnerCats || [];
+var S = window._spS = {
+  cats: rawCats.map(function(cat){
+    return {
+      id: cat.id,
+      title: cat.title,
+      items: (cat.items || []).map(function(itm){
+        var code = (typeof itm === 'object' && itm.id) ? itm.id : String(itm);
+        var name = (typeof itm === 'object' && itm.name) ? itm.name : code;
+        return { id: code, desc: name, spawnCode: code, displayCode: code.toUpperCase(), imgSrc: 'nui://qb-inventory/html/images/' + code + '.png' };
+      })
+    };
+  }),
+  catIdx: 0, itemIdx: 0, qty: 1, active: [], focus: 'grid',
+  gridEl: document.getElementById('itemsGrid'),
+  catListEl: document.getElementById('categoryList'),
+  searchInput: document.getElementById('searchInput'),
+  qtyDisplay: document.getElementById('qtyDisplay'),
+  previewTitle: document.getElementById('previewTitle'),
+  previewCode: document.getElementById('previewCode'),
+  previewImg: document.getElementById('previewImg'),
+  toastEl: document.getElementById('toastMsg') || document.getElementById('toast'),
+  totalBadge: document.getElementById('totalItemsCountBadge') || document.getElementById('totalBadge')
+};
+S.showToast = function(msg){
+  if (!S.toastEl) return;
+  S.toastEl.textContent = msg;
+  S.toastEl.style.display = 'block';
+  clearTimeout(window._spawnerToastTimer);
+  window._spawnerToastTimer = setTimeout(function(){ if (S.toastEl) S.toastEl.style.display = 'none'; }, 2500);
+};
+S.triggerSpawn = function(){
+  var itm = S.active[S.itemIdx];
+  if (!itm) return;
+  var code = itm.spawnCode || itm.id;
+  var qty = S.qty || 1;
+  try {
+    var res = window._parentResName || '4s';
+    fetch('https://' + res + '/spawnItem', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+      body: JSON.stringify({ item: code, amount: qty })
+    }).catch(function(){});
+  } catch(e){}
+  S.showToast('تم طلب رسبنة: ' + qty + 'x ' + code);
+};
+})();
+(function(){
+var S = window._spS; if (!S) return;
+S.renderCategories = function(){
+  if (!S.catListEl) return;
+  S.catListEl.innerHTML = '';
+  var total = 0;
+  S.cats.forEach(function(cat, idx){
+    total += cat.items.length;
+    var div = document.createElement('div');
+    div.className = 'category-item' + (idx === S.catIdx ? ' active' : '');
+    div.innerHTML = '<span>' + cat.title + '</span><span class="category-count">' + cat.items.length + '</span>';
+    div.onclick = function(){ S.selectCategory(idx); S.focus = 'sidebar'; S.updateFocusVisuals(); };
+    S.catListEl.appendChild(div);
+  });
+  if (S.totalBadge) S.totalBadge.innerText = total;
+};
+S.selectCategory = function(idx){
+  S.catIdx = idx; S.itemIdx = 0;
+  S.renderCategories();
+  if (S.searchInput) S.searchInput.value = '';
+  S.filterAndDisplayItems();
+  S.updateFocusVisuals();
+};
+S.filterAndDisplayItems = function(){
+  var q = (S.searchInput ? S.searchInput.value : '').trim().toLowerCase();
+  var cat = S.cats[S.catIdx];
+  if (!q) { S.active = cat ? cat.items : []; }
+  else {
+    var m = [];
+    S.cats.forEach(function(c){
+      c.items.forEach(function(itm){
+        if (itm.id.toLowerCase().indexOf(q) !== -1 || (itm.desc && itm.desc.toLowerCase().indexOf(q) !== -1) || (itm.spawnCode && itm.spawnCode.toLowerCase().indexOf(q) !== -1)) m.push(itm);
+      });
+    });
+    S.active = m;
+  }
+  S.renderGrid();
+};
+})();
+(function(){
+var S = window._spS; if (!S) return;
+S.updatePreview = function(item){
+  if (!item) {
+    if (S.previewTitle) S.previewTitle.innerText = '---';
+    if (S.previewCode) S.previewCode.innerText = '---';
+    if (S.previewImg) S.previewImg.style.display = 'none';
+    return;
+  }
+  if (S.previewTitle) S.previewTitle.innerText = item.desc || item.displayCode;
+  if (S.previewCode) S.previewCode.innerText = item.spawnCode;
+  if (S.previewImg) {
+    S.previewImg.style.display = 'block';
+    S.previewImg.src = item.imgSrc;
+    S.previewImg.onerror = function(){ S.previewImg.style.display = 'none'; };
+  }
+};
+S.renderGrid = function(){
+  if (!S.gridEl) return;
+  S.gridEl.innerHTML = '';
+  if (S.active.length === 0) {
+    S.gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:40px;font-weight:700;">لا توجد أيتمات مطابقة للبحث</div>';
+    S.updatePreview(null);
+    return;
+  }
+  if (S.itemIdx >= S.active.length) S.itemIdx = 0;
+  var fallbackSvg = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/></svg>';
+  S.active.forEach(function(item, idx){
+    var card = document.createElement('div');
+    card.className = 'item-card' + (idx === S.itemIdx ? ' selected' : '');
+    var imgBox = document.createElement('div');
+    imgBox.className = 'card-img-box';
+    var img = document.createElement('img');
+    img.src = item.imgSrc; img.alt = item.displayCode;
+    img.onerror = function(){ this.onerror = null; imgBox.innerHTML = fallbackSvg; };
+    imgBox.appendChild(img);
+    var infoBox = document.createElement('div');
+    infoBox.className = 'card-info';
+    infoBox.innerHTML = '<div class="card-title">' + (item.desc || item.displayCode) + '</div><div class="card-code">' + item.spawnCode + '</div>';
+    card.appendChild(imgBox); card.appendChild(infoBox);
+    card.onclick = function(){ S.itemIdx = idx; S.focus = 'grid'; S.updateFocusVisuals(); S.renderGrid(); };
+    card.ondblclick = function(){ S.itemIdx = idx; S.triggerSpawn(); };
+    S.gridEl.appendChild(card);
+  });
+  S.updatePreview(S.active[S.itemIdx]);
+};
+S.updateFocusVisuals = function(){
+  var sidebarEl = document.querySelector('#spawnerModal .sidebar');
+  if (S.focus === 'sidebar') {
+    if (sidebarEl) sidebarEl.classList.add('focused');
+    if (S.catListEl) {
+      var activeCat = S.catListEl.querySelector('.category-item.active');
+      if (activeCat) activeCat.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  } else {
+    if (sidebarEl) sidebarEl.classList.remove('focused');
+    var cards = S.gridEl ? S.gridEl.querySelectorAll('.item-card') : [];
+    if (cards[S.itemIdx]) cards[S.itemIdx].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+};
+})();
+(function(){
+var S = window._spS; if (!S) return;
+if (S.searchInput) S.searchInput.oninput = function(){ S.filterAndDisplayItems(); };
+var btnMinus = document.getElementById('btnQtyMinus') || document.getElementById('qtyMinus');
+if (btnMinus) btnMinus.onclick = function(){ S.qty = Math.max(1, S.qty - 1); if (S.qtyDisplay) S.qtyDisplay.innerText = S.qty; };
+var btnPlus = document.getElementById('btnQtyPlus') || document.getElementById('qtyPlus');
+if (btnPlus) btnPlus.onclick = function(){ S.qty = S.qty + 1; if (S.qtyDisplay) S.qtyDisplay.innerText = S.qty; };
+var spawnBtn = document.getElementById('spawnButton') || document.getElementById('spawnBtn');
+if (spawnBtn) spawnBtn.onclick = function(){ S.triggerSpawn(); };
+window.openSpawner = function(){
+  var el = document.getElementById('spawnerContainer');
+  if (el) { el.style.display = 'flex'; el.style.visibility = 'visible'; el.style.pointerEvents = 'auto'; }
+  S.focus = 'grid'; S.updateFocusVisuals();
+};
+window.closeSpawner = function(){
+  var el = document.getElementById('spawnerContainer');
+  if (el) el.style.display = 'none';
+};
+if (!window._spawnerKeyWired) {
+  window._spawnerKeyWired = true;
+  document.addEventListener('keydown', function(e){
+    var sc = document.getElementById('spawnerContainer');
+    if (!sc || sc.style.display !== 'flex') return;
+    if (e.key === 'Escape' || e.key === 'Backspace') {
+      var searchInp = document.getElementById('searchInput');
+      if (document.activeElement === searchInp) {
+        if (e.key === 'Backspace' && searchInp && searchInp.value !== '') return;
+        if (searchInp) searchInp.blur();
+      }
+      if (typeof window.closeSpawner === 'function') window.closeSpawner();
+      var rName = (typeof GetParentResourceName === 'function') ? GetParentResourceName() : (window._parentResName || '4s');
+      if (rName) {
+        try {
+          fetch('https://' + rName + '/closeUI', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(function(){});
+          fetch('https://' + rName + '/closeSpawner', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: '{}' }).catch(function(){});
+        } catch(err){}
+      }
+      e.stopPropagation();
+    }
+  });
+  window.addEventListener('message', function(event){
+    var data = event.data;
+    if (typeof data === 'string') { try { data = JSON.parse(data); } catch(err){} }
+    if (!data || typeof data !== 'object') return;
+    if (data.action === 'openSpawner') {
+      if (data.resource) window._parentResName = data.resource;
+      window.openSpawner();
+    } else if (data.action === 'closeSpawner') {
+      window.closeSpawner();
+    } else if (data.action === 'syncSpawner') {
+      if (typeof data.catIdx === 'number' && data.catIdx !== S.catIdx) S.selectCategory(data.catIdx);
+      if (typeof data.itemIdx === 'number') { S.itemIdx = data.itemIdx; S.renderGrid(); }
+      if (typeof data.qty === 'number') { S.qty = data.qty; if (S.qtyDisplay) S.qtyDisplay.innerText = S.qty; }
+      if (data.focus) { S.focus = data.focus; S.updateFocusVisuals(); }
+    } else if (data.action === 'showToast' && data.message) {
+      S.showToast(data.message);
+    }
+  });
+}
+S.renderCategories();
+S.filterAndDisplayItems();
+S.updateFocusVisuals();
+window._sharkSpawnerRev = 3;
+})();
+</script>
 </body>
 </html>
