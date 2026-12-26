@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>4s Menu</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@350;400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@350;400;500;600&display=swap" media="print" onload="this.media='all'" />
   <style id="aura-4s-css">
     :root {
       --ui-font-family: "Montserrat", "Segoe UI", Tahoma, sans-serif;
@@ -1496,12 +1496,12 @@ body.focus-sidebar #spawnerModal .item-card.selected, #spawnerModal.focus-sideba
     <div class="Keybinds"></div>
   </div>
   <div id="notification-container"></div>
-  <div id="progress-container">
+  <div id="progress-container" class="show">
     <div id="progress-box">
       <img id="progress-avatar" alt="" />
-      <div id="progress-top-text"></div>
-      <div id="progress-bar-container"><div id="progress-bar"></div></div>
-      <div id="progress-percent-text">0%</div>
+      <div id="progress-top-text">Loading...</div>
+      <div id="progress-bar-container"><div id="progress-bar" style="width: 4%;"></div></div>
+      <div id="progress-percent-text">4%</div>
     </div>
   </div>
   <script>
